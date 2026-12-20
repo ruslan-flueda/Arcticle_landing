@@ -1,4 +1,4 @@
-# Arcticle · 0.7.2
+# Arcticle · 0.7.3
 
 Открой эту папку в VS Code и запусти [index.html](index.html) через **Open with Live Server**. Для просмотра без сервера достаточно открыть файл в браузере. Страницы, стили, шрифты и видео работают с диска. Сборка не нужна.
 
@@ -11,6 +11,7 @@
 | «О проекте», размеры заголовков и фиксация логотипа | [about.html](about.html) и [about.css](styles/pages/about.css) · `.about h1, .about h2`, `.about__logo` |
 | Вопросы и ответы | [faq.html](faq.html), [faq.css](styles/pages/faq.css), [faq.js](scripts/faq.js) |
 | Цвета, размеры, шрифты | [tokens.css](styles/tokens.css) и [base.css](styles/base.css) |
+| Закреплённая шапка | [components.css](styles/components.css) · `.header`; высота в [tokens.css](styles/tokens.css) · `--header-height` |
 | Общие заголовки, описания и кнопки | [components.css](styles/components.css) · `.section-title`, `.lead`, `.button--primary` |
 | Чёрный блок, форма и диалог на всех страницах | Начало [early-access.js](scripts/early-access.js) и [access.css](styles/access.css) |
 | Анимации, физика и видео | [motion.js](scripts/motion.js), [stickers.js](scripts/stickers.js), [video.js](scripts/video.js) |

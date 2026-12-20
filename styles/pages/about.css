@@ -21,7 +21,7 @@
 .about__logo {
   width: 66%;
   position: sticky;
-  top: 54px;
+  top: calc(var(--header-height) + 16px);
   align-self: start;
 }
 

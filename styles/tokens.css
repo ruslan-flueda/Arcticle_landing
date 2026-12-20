@@ -20,6 +20,13 @@
   --heading-size: clamp(36px, 3.73vw, 56px);
   --control-radius: 16px;
   --gutter: 20px;
+  --header-height: clamp(90px, 7.86vw, 118px);
   --page-width: 1502px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --header-height: 76px;
+  }
 }

@@ -17,6 +17,12 @@ def test_pages(page):
             page.evaluate("document.fonts.ready")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, name)
             expect(page.locator("h1")).to_be_visible()
+            header = page.locator(".header")
+            expect(header).to_have_css("position", "sticky")
+            expect(header).to_have_css("background-color", "rgb(255, 255, 255)")
+            page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+            assert abs(header.bounding_box()["y"]) < 1, (width, name)
+            page.evaluate("window.scrollTo(0, 0)")
             for image in page.locator("img:visible").all():
                 image.scroll_into_view_if_needed()
                 image.evaluate("img => img.decode()")
@@ -29,7 +35,9 @@ def test_pages(page):
                     expect(heading).to_have_css("font-size", "24px" if width <= 700 else "42px")
                     expect(heading).to_have_css("font-weight", "500")
                 if width > 700:
-                    expect(page.locator(".about__logo")).to_have_css("position", "sticky")
+                    logo = page.locator(".about__logo")
+                    expect(logo).to_have_css("position", "sticky")
+                    assert float(logo.evaluate("el => parseFloat(getComputedStyle(el).top)")) >= header.bounding_box()["height"]
                 expect(page.locator(".brand")).to_have_css("width", "24px" if width <= 700 else "22px")
             else:
                 expect(page.locator(".hero__last")).to_have_css("font-weight", "600")

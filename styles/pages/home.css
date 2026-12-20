@@ -89,7 +89,7 @@
   overflow-x: clip;
   position: relative;
   isolation: isolate;
-  margin: min(10.65vw, 160px) auto min(18.04vw, 271px);
+  margin: min(10.65vw, 160px) auto min(15.38vw, 231px);
   height: min(48.07vw, 722px);
   display: grid;
   place-items: center;

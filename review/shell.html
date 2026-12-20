@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arcticle · Правки</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        background: #e6e9ed;
+        color: #191919;
+        font:
+          15px/1.35 -apple-system,
+          BlinkMacSystemFont,
+          Arial,
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: #efeff1;
+        border: 0;
+        border-radius: 11px;
+        padding: 10px 14px;
+        min-height: 40px;
+      }
+      button:hover,
+      select:hover {
+        filter: brightness(0.94);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid #2692c5;
+        outline-offset: 2px;
+      }
+      header {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 11px 16px;
+        flex-wrap: wrap;
+        background: white;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      strong {
+        font-size: 21px;
+        color: #278dbb;
+        letter-spacing: -0.05em;
+        margin-right: 10px;
+      }
+      #mode[aria-pressed='true'],
+      .primary {
+        background: #ff91c4;
+      }
+      #mode {
+        margin-left: auto;
+      }
+      #export {
+        color: white;
+        background: #191919;
+      }
+      #hint {
+        background: #f6f8fb;
+        text-align: center;
+        padding: 6px 12px;
+        color: #51575e;
+        font-size: 13px;
+        border-bottom: 1px solid #e1e4e6;
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        overflow: auto;
+      }
+      iframe {
+        height: 100%;
+        border: 0;
+        flex: none;
+        width: 100%;
+        margin: auto;
+        background: white;
+      }
+      dialog {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 12px 50px #0002;
+        width: min(450px, 94%);
+        padding: 22px;
+        max-height: 86dvh;
+      }
+      dialog::backdrop {
+        background: #0b152d55;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0 0 8px;
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 0 0 14px;
+        color: #59606a;
+        overflow-wrap: anywhere;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        resize: vertical;
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid #b7c1ce;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      #remove {
+        margin-right: auto;
+        background: white;
+        color: #ae2943;
+      }
+      #rows button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 9px 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      small {
+        display: block;
+        margin-bottom: 4px;
+        color: #485363;
+      }
+      @media (max-width: 850px) {
+        strong {
+          display: none;
+        }
+        header {
+          padding: 7px;
+          gap: 5px;
+        }
+        button,
+        select {
+          font-size: 13px;
+          padding: 7px 10px;
+        }
+        #hint {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 560px) {
+        header > * {
+          flex: auto;
+        }
+        #mode {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Arcticle</strong>
+      <select id="page" aria-label="Страница">
+        <option value="index.html">Главная</option>
+        <option value="faq.html">FAQ</option>
+        <option value="about.html">О проекте</option>
+      </select>
+      <select id="width" aria-label="Ширина макета">
+        <option value="0">По ширине окна</option>
+        <option>402</option>
+        <option>375</option>
+        <option>768</option>
+        <option>1280</option>
+        <option>1502</option>
+      </select>
+      <button id="mode" aria-pressed="false">Комментировать</button>
+      <button id="list">Правки · 0</button>
+      <button id="export" disabled>Скачать JSON</button>
+    </header>
+    <div id="hint" role="status">
+      Включи «Комментировать» и нажми на элемент, который нужно изменить.
+    </div>
+    <main><iframe title="Предпросмотр Arcticle"></iframe></main>
+    <dialog id="editor">
+      <form>
+        <h2>Правка <span id="number"></span></h2>
+        <p id="context"></p>
+        <textarea
+          aria-label="Текст правки"
+          required
+          placeholder="Что изменить? Например, поднять эту иллюстрацию на 24 px."
+          autofocus
+        ></textarea>
+        <div class="actions">
+          <button id="remove" type="button">Удалить</button>
+          <button id="cancel" type="button">Отмена</button>
+          <button class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="comments">
+      <h2>Все правки</h2>
+      <p>Выбери запись, чтобы изменить или удалить её.</p>
+      <div id="rows"></div>
+      <div class="actions">
+        <button id="close">Закрыть</button>
+        <button id="copy" class="primary">Скопировать текст</button>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">
+      /*DATA*/
+    </script>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

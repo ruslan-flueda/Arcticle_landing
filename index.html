@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arcticle — Читай на своей глубине</title>
+    <meta
+      name="description"
+      content="Объединяй тексты и заметки, разбирай сложные фрагменты и находи связи между идеями."
+    />
+    <link rel="icon" type="image/png" href="assets/icons/app.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/WinterSansVariableVF.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/access.css" />
+    <link rel="stylesheet" href="styles/pages/home.css" />
+    <script defer src="scripts/early-access.js"></script>
+    <script defer src="scripts/stickers.js"></script>
+    <script defer src="scripts/motion.js"></script>
+    <script defer src="scripts/video.js"></script>
+  </head>
+  <body class="page page--home" id="top">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Arcticle — главная">
+        <img src="assets/icons/logo.png" width="85" height="18" alt="Arcticle" />
+      </a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">О проекте</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <h1 id="headline">
+          Читай на своей
+          <span class="hero__last"><img src="assets/icons/eye.png" alt="" />глубине</span>
+        </h1>
+        <p class="lead">
+          Из сложных текстов в интерактивное пространство для изучения и&nbsp;организации идей
+        </p>
+        <a class="button button--primary" href="#early-access">Попробовать</a>
+        <picture class="hero__art">
+          <source media="(max-width: 700px)" srcset="assets/illustrations/art-map-mobile.png" />
+          <img src="assets/illustrations/art-map.png" fetchpriority="high" alt="" />
+        </picture>
+      </section>
+
+      <section class="problems" aria-labelledby="problem-heading">
+        <h2 class="section-title" id="problem-heading">
+          Информации много,<br />
+          <span>а ясности мало</span>
+        </h2>
+        <ul class="problems__list">
+          <li class="quote quote--return">
+            Чтобы вернуться к мысли, приходится<br />
+            перечитывать весь текст или ИИ-диалог
+          </li>
+          <li class="quote quote--next">А что вообще изучать дальше?</li>
+          <li class="quote quote--start">
+            Хочется копнуть глубже,<br />
+            но непонятно, с чего начать
+          </li>
+          <li class="quote quote--overview">
+            Прочитал пять статей,<br />
+            а общей картины всё ещё нет
+          </li>
+          <li class="quote quote--connect">Как всё это связано между собой?</li>
+          <li class="quote quote--repeat">
+            В разных источниках одно и то же.<br />
+            А что действительно нового?
+          </li>
+        </ul>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-heading">
+        <h2 class="section-title" id="demo-heading">
+          От текста <br />
+          к пространству идей
+        </h2>
+        <a class="button button--primary" href="#early-access">Попробовать</a>
+        <div class="player" data-player>
+          <video
+            controls
+            playsinline
+            muted
+            loop
+            preload="none"
+            width="1920"
+            height="1200"
+            src="assets/video/bauhaus.mp4"
+            poster="assets/video/poster.jpg"
+            aria-label="Как в Arcticle работать с материалами о Баухаусе"
+          ></video>
+          <button
+            type="button"
+            class="player__play"
+            hidden
+            aria-label="Воспроизвести видео"
+          ></button>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-heading">
+        <h2 class="section-title" id="features-heading">Свобода изучать</h2>
+        <div class="features__list">
+          <figure>
+            <img
+              src="assets/illustrations/art-collect.png"
+              alt=""
+              width="474"
+              height="260"
+              loading="lazy"
+            />
+            <figcaption>
+              Объединяй тексты, заметки и идеи<br />
+              в одном пространстве
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/illustrations/art-focus.png"
+              alt=""
+              width="474"
+              height="260"
+              loading="lazy"
+            />
+            <figcaption>
+              Сокращай сложные тексты<br />
+              и углубляйся в то, что важно
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/illustrations/art-discover.png"
+              alt=""
+              width="474"
+              height="260"
+              loading="lazy"
+            />
+            <figcaption>
+              Открывай связанные темы и находи<br />
+              новые направления для изучения
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="access" id="early-access" data-access aria-label="Ранний доступ">
+        <noscript><p>Для демонстрации формы включите JavaScript.</p></noscript>
+      </section>
+    </main>
+    <footer class="footer">
+      <ul class="team">
+        <li>Хайрруллин Руслан</li>
+        <li>Кругликова Кристина</li>
+        <li>Агабалаев Эльнур</li>
+      </ul>
+      <nav class="footer__links" aria-label="Ссылки в подвале">
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">О проекте</a>
+        <a href="#top">Вверх</a>
+      </nav>
+    </footer>
+  </body>
+</html>

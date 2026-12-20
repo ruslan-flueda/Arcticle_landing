@@ -1,0 +1,108 @@
+/* The first quarter of the wordmark is the symbol used on this page. */
+.page--about .brand {
+  width: 22px;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+
+.page--about .brand img {
+  max-width: none;
+  width: 85px;
+  flex: none;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: min(7.8vw, 117px) var(--gutter) min(18.7vw, 281px);
+}
+
+.about__logo {
+  width: 66%;
+  position: sticky;
+  top: 54px;
+  align-self: start;
+}
+
+.about__copy {
+  max-width: 600px;
+}
+
+.about h1,
+.about h2 {
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.about :is(p, .team) {
+  margin-top: 10px;
+  color: var(--color-muted);
+}
+
+.about section {
+  margin-top: 54px;
+}
+
+.about .team {
+  flex-wrap: wrap;
+}
+
+.about__art {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .about .team {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .about {
+    display: block;
+    padding-block: 18px 34px;
+    font: 16px/21px var(--body);
+  }
+  .about__copy {
+    margin: auto;
+  }
+  .about__logo,
+  .about__manifesto {
+    display: none;
+  }
+  .page--about .brand {
+    width: 24px;
+  }
+  .page--about .brand img {
+    width: 96px;
+  }
+  .about h1,
+  .about h2 {
+    font-size: 24px;
+    font-family: var(--body);
+    letter-spacing: -0.03em;
+  }
+  .about :is(p, .team) {
+    color: inherit;
+  }
+  .about__copy > p {
+    font-size: 18px;
+    line-height: 23px;
+    margin-top: 20px;
+  }
+  .about__art {
+    display: grid;
+    place-items: center;
+    margin: 24px auto;
+    height: 182px;
+    background: var(--color-panel);
+    border-radius: 20px;
+  }
+  .about section {
+    border-top: 1px solid var(--color-line);
+    padding-top: 18px;
+    margin-top: 20px;
+  }
+}

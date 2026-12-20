@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>О проекте — Arcticle</title>
+    <meta name="description" content="Идея, команда и планы учебного проекта Arcticle." />
+    <link rel="icon" type="image/png" href="assets/icons/app.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/WinterSansVariableVF.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/access.css" />
+    <link rel="stylesheet" href="styles/pages/about.css" />
+    <script defer src="scripts/early-access.js"></script>
+    <script defer src="scripts/stickers.js"></script>
+  </head>
+  <body class="page page--about" id="top">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Arcticle — главная">
+        <img src="assets/icons/logo.png" width="85" height="18" alt="Arcticle" />
+      </a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a href="faq.html">FAQ</a>
+        <a href="about.html" aria-current="page">О проекте</a>
+      </nav>
+      <a class="header__back" href="index.html">Назад</a>
+    </header>
+    <main id="main">
+      <article class="about">
+        <img
+          class="about__logo"
+          src="assets/icons/logo.png"
+          alt="Arcticle"
+          width="474"
+          height="101"
+        />
+        <div class="about__copy">
+          <h1>О проекте</h1>
+          <p>
+            Arcticle — учебный проект о том, как читать большие тексты и разбираться в сложных
+            темах в своём темпе.
+          </p>
+          <div class="about__art">
+            <img src="assets/illustrations/art-discover.png" alt="" width="296" height="162" />
+          </div>
+          <section>
+            <h2>Идея</h2>
+            <p>
+              Выбирайте, какую мысль раскрыть, где попросить пояснение и к какой теме перейти.
+              Заметки и связи остаются рядом с исходным текстом.
+            </p>
+          </section>
+          <section>
+            <h2>Команда</h2>
+            <ul class="team">
+              <li>Хайрруллин Руслан</li>
+              <li>Кругликова Кристина</li>
+              <li>Агабалаев Эльнур</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Планы</h2>
+            <p>Готовим первую версию Arcticle и собираем заявки на ранний доступ.</p>
+          </section>
+          <section class="about__manifesto">
+            <h2>Манифест</h2>
+            <p>Любопытство, индивидуальность, прогресс.</p>
+          </section>
+        </div>
+      </article>
+      <section class="access" id="early-access" data-access aria-label="Ранний доступ">
+        <noscript><p>Для демонстрации формы включите JavaScript.</p></noscript>
+      </section>
+    </main>
+    <footer class="footer">
+      <ul class="team">
+        <li>Хайрруллин Руслан</li>
+        <li>Кругликова Кристина</li>
+        <li>Агабалаев Эльнур</li>
+      </ul>
+      <nav class="footer__links" aria-label="Ссылки в подвале">
+        <a href="index.html#features">Возможности</a>
+        <a href="about.html" aria-current="page">О проекте</a>
+        <a href="#top">Вверх</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+:root {
+  --color-text: #1f1f1f;
+  --color-muted: #6b6b6b;
+  --color-paper: #fff;
+  --color-panel: #f6f8fb;
+  --color-card: #ebeff0;
+  --color-line: #d9dfe1;
+  --color-dark: #151515;
+  --color-input: #3b3b3b;
+  --color-action: #ff91c4;
+  --color-hover: #ffafd4;
+  --color-pressed: #eb7bb1;
+  --color-error: #ff9292;
+  --color-cyan: #8cdef5;
+  --color-focus: #206a93;
+
+  --display: 'Winter Sans', Arial, sans-serif;
+  --body: 'Onest', Arial, sans-serif;
+  --title-size: clamp(42px, 4.8vw, 72px);
+  --heading-size: clamp(36px, 3.73vw, 56px);
+  --control-radius: 16px;
+  --gutter: 20px;
+  --page-width: 1502px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,266 @@
+/* Early access */
+.access {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(32px, 3.47vw, 52px);
+  background: var(--color-dark);
+  color: white;
+  text-align: center;
+  padding: min(7.06vw, 106px) 24px min(15.6vw, 234px);
+  --color-focus: var(--color-cyan);
+}
+
+.access__logo {
+  margin: 0 auto min(2.8vw, 42px);
+  width: clamp(70px, 6.47vw, 97px);
+}
+
+.access > h2 {
+  text-wrap: balance;
+}
+
+.access > p {
+  margin: 16px auto min(2.8vw, 42px);
+}
+
+.signup {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) auto;
+  gap: 6px;
+  justify-content: center;
+  position: relative;
+}
+
+.signup .error {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline: 0;
+}
+
+.signup input {
+  font-weight: 500;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+/* Stickers */
+.stickers {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stickers img {
+  position: absolute;
+  bottom: 0;
+}
+
+/* These positions double as the starting lanes for the simulation. */
+.access .stickers.is-moving {
+  inset: 0;
+  height: auto;
+  z-index: 0;
+}
+
+.access .stickers.is-moving img {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+}
+
+.access .stickers.is-moving img.is-held {
+  cursor: grabbing;
+  z-index: 1;
+}
+
+.access > :is(img, h2, p, form) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.access > .signup :is(input, button) {
+  pointer-events: auto;
+}
+
+.stickers img:nth-child(1) {
+  width: 7.08%;
+  left: 2.69%;
+  bottom: min(0.95vw, 14px);
+}
+
+.stickers img:nth-child(2) {
+  width: 8.21%;
+  left: 9.65%;
+  bottom: min(0.33vw, 5px);
+}
+
+.stickers img:nth-child(3) {
+  width: 9.05%;
+  left: 14.65%;
+  bottom: min(4.6vw, 69px);
+}
+
+.stickers img:nth-child(4) {
+  width: 8.53%;
+  left: 19.17%;
+}
+
+.stickers img:nth-child(5) {
+  width: 6.98%;
+  left: 27.47%;
+  bottom: min(0.76vw, 11px);
+}
+
+.stickers img:nth-child(6) {
+  width: 6.47%;
+  left: 78.3%;
+  bottom: min(0.75vw, 11px);
+}
+
+.stickers img:nth-child(7) {
+  width: 9.06%;
+  left: 80.56%;
+  bottom: min(5.66vw, 85px);
+}
+
+.stickers img:nth-child(8) {
+  width: 8.59%;
+  left: 84.75%;
+  bottom: min(0.5vw, 8px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Confirmation dialog */
+.access-dialog {
+  width: min(354px, 100% - 32px);
+  border: 0;
+  border-radius: 24px;
+  padding: 30px 20px 20px;
+  font: 16px/1.32 var(--body);
+  background: var(--color-dark);
+  color: white;
+}
+
+.access-dialog::backdrop {
+  background: rgb(0 0 0 / 44%);
+}
+
+.access-dialog[open] {
+  animation: appear 0.22s var(--ease-out);
+}
+
+.access-dialog img {
+  margin: auto;
+}
+
+.access-dialog h2 {
+  font: 400 28px/1.1 var(--body);
+  margin: 22px 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.access-dialog p {
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+
+.access-dialog .button {
+  min-height: 52px;
+  font-weight: 600;
+}
+
+.access-dialog form {
+  display: grid;
+  gap: 10px;
+}
+
+.access-dialog [data-confirm] > button {
+  margin-top: 12px;
+  min-height: 42px;
+}
+
+.access-dialog [data-result] .button {
+  width: 100%;
+  font: 18px var(--body);
+}
+
+@media (max-width: 700px) {
+  .access {
+    border-radius: 30px;
+    padding-block: 48px max(165px, 38vw);
+    font-family: var(--body);
+  }
+  .access__logo {
+    width: 60px;
+    margin-bottom: 26px;
+  }
+  .access > h2 {
+    max-width: 380px;
+    margin: auto;
+  }
+  .access > p {
+    font-size: 17px;
+    line-height: 22px;
+    max-width: 316px;
+    margin: 14px auto 26px;
+  }
+  .signup .error {
+    font-size: 13px;
+  }
+  .signup {
+    max-width: 390px;
+    margin: auto;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .stickers img:nth-child(1) {
+    left: 4.4%;
+    width: 13%;
+    bottom: 4.5vw;
+  }
+  .stickers img:nth-child(2) {
+    left: 11.6%;
+    width: 15.2%;
+    bottom: 1.8vw;
+  }
+  .stickers img:nth-child(3) {
+    left: 19%;
+    width: 16.7%;
+    bottom: 12vw;
+  }
+  .stickers img:nth-child(4) {
+    display: none;
+  }
+  .stickers img:nth-child(5) {
+    left: 34%;
+    width: 12.9%;
+    bottom: 4vw;
+  }
+  .stickers img:nth-child(6) {
+    left: 64.2%;
+    width: 12%;
+    bottom: 3vw;
+  }
+  .stickers img:nth-child(7) {
+    left: 76%;
+    width: 16.7%;
+    bottom: 14vw;
+  }
+  .stickers img:nth-child(8) {
+    left: 81.6%;
+    width: 15.9%;
+    bottom: 1vw;
+  }
+}

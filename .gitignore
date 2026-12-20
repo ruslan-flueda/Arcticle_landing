@@ -1,0 +1,8 @@
+.DS_Store
+.lh/
+__pycache__/
+*.pyc
+*.zip
+/review/Arcticle-*.html
+# Local font pending confirmation of redistribution rights.
+/assets/fonts/WinterSansVariableVF.ttf

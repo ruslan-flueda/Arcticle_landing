@@ -187,8 +187,9 @@ function checkFaq() {
   assert.equal(opened().length, 0);
 }
 
-async function checkVideo() {
-  const env = environment();
+async function checkVideo(width = 1460) {
+  const env = environment(width);
+  const mobile = width <= 700;
   const button = new Element();
   const video = new Element({
     paused: true,
@@ -202,7 +203,8 @@ async function checkVideo() {
       this.fire('pause');
     },
   });
-  env.document['[data-player]'] = new Element({ video, button });
+  const player = new Element({ video, button });
+  env.document['[data-player]'] = player;
   env.run('video');
   const view = (height) =>
     env.observers[0]([
@@ -222,6 +224,7 @@ async function checkVideo() {
   assert(!video.paused);
   assert(button.hidden);
   video.fire('click');
+  player.fire('click');
   assert(!video.paused);
   env.document.hidden = true;
   env.document.fire('visibilitychange');
@@ -234,21 +237,43 @@ async function checkVideo() {
   view(0);
   view(410);
   assert(video.paused);
-  assert(!button.hidden);
-  button.fire('click');
-  assert(!video.paused && button.hidden);
+  assert.equal(button.hidden, mobile);
+  if (!mobile) {
+    button.fire('click');
+    assert(!video.paused && button.hidden);
+  }
   view(0);
   env.reduced.matches = false;
   const play = video.play;
   video.play = () => Promise.reject(new Error('Autoplay blocked'));
   view(410);
   await new Promise((resolve) => setImmediate(resolve));
-  assert(video.paused && !button.hidden);
+  assert(video.paused);
+  assert.equal(button.hidden, mobile);
+  assert.equal(Boolean(player['has-animated-fallback']), mobile);
+  if (mobile) {
+    view(0);
+    assert(!player['has-animated-fallback']);
+    view(410);
+    await new Promise((resolve) => setImmediate(resolve));
+    assert(player['has-animated-fallback']);
+    env.reduced.matches = true;
+    env.reduced.fire('change');
+    assert(!player['has-animated-fallback']);
+    env.reduced.matches = false;
+    env.reduced.fire('change');
+    await new Promise((resolve) => setImmediate(resolve));
+    assert(player['has-animated-fallback']);
+  }
   video.play = play;
-  button.fire('click');
+  (mobile ? player : button).fire('click');
   assert(!video.paused && button.hidden);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert(!player['has-animated-fallback']);
+  player.fire('click');
+  assert(!video.paused);
   video.fire('error');
-  assert(video.controls && button.hidden);
+  assert(!video.controls && button.hidden);
 }
 
 function checkQuotes(width) {
@@ -365,6 +390,7 @@ async function main() {
   checkSignup();
   checkFaq();
   await checkVideo();
+  await checkVideo(402);
   for (const width of [320, 375, 402, 768, 1024, 1280, 1460, 1502]) {
     checkQuotes(width);
     checkStickers(width);

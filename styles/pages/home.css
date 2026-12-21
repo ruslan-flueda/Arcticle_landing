@@ -379,9 +379,10 @@
 
 @media (max-width: 700px) {
   .hero {
-    margin: 0 12px;
-    border-radius: 24px;
-    padding: 46px 12px clamp(210px, 65.7vw, 330px);
+    margin: 0;
+    padding: 46px 24px 0;
+    border-radius: 0;
+    background: transparent;
   }
   .hero h1 {
     font-size: clamp(32px, 10.95vw, 52px);
@@ -397,14 +398,17 @@
     margin: 18px auto 22px;
   }
   .hero__art {
-    width: min(100%, 520px);
+    display: block;
+    position: relative;
+    width: min(122vw, 650px);
     left: 50%;
+    bottom: auto;
     translate: -50%;
-    bottom: 22px;
+    margin-top: 32px;
   }
+  .hero::before,
   .hero::after {
-    height: 27px;
-    backdrop-filter: none;
+    content: none;
   }
   .problems h2 {
     font-family: var(--display);
@@ -430,8 +434,18 @@
   .player {
     border-radius: 18px;
   }
+  .player video {
+    pointer-events: none;
+  }
+  .player.has-animated-fallback::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../../assets/video/bauhaus-mobile.gif') center / cover no-repeat;
+    pointer-events: none;
+  }
   .player__play {
-    width: 46px;
+    display: none;
   }
   .features {
     padding-block: 98px 104px;

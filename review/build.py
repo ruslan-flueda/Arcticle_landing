@@ -6,7 +6,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-MIME = {".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4"}
+MIME = {".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".gif": "image/gif"}
 
 
 def inline_styles(match):

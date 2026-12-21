@@ -30,6 +30,10 @@ def test_pages(page):
             if name == "faq":
                 expect(page.locator('.faq__answer[aria-hidden="false"]')).to_have_count(6 if width <= 700 else 0)
                 expect(page.locator(".faq h1")).to_have_css("font-weight", "500")
+                if width <= 700:
+                    expect(page.locator(".faq h2").first).to_have_css("font-size", "24px")
+                    expect(page.locator(".faq section").nth(1)).to_have_css("margin-top", "36px")
+                    expect(page.locator(".faq section").first).to_have_css("border-top-width", "0px")
             elif name == "about":
                 for heading in page.locator(".about h1, .about h2").all():
                     expect(heading).to_have_css("font-size", "24px" if width <= 700 else "42px")
@@ -41,6 +45,11 @@ def test_pages(page):
                 expect(page.locator(".brand")).to_have_css("width", "24px" if width <= 700 else "22px")
             else:
                 expect(page.locator(".hero__last")).to_have_css("font-weight", "600")
+                if width <= 700:
+                    expect(page.locator(".hero")).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+                    expect(page.locator(".player__play")).to_be_hidden()
+                    expect(page.locator("video")).to_have_css("pointer-events", "none")
+                    assert page.locator(".hero__art").bounding_box()["width"] > width * 0.9
                 expect(page.locator(".hero .button")).to_have_css("font-size", "16px")
                 expect(page.locator(".hero .button")).to_have_css("font-weight", "600")
                 for target in [".quote", ".problems h2", ".demo h2", "#access-heading"]:

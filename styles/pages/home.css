@@ -113,7 +113,6 @@
   z-index: -1;
   border-radius: 99px;
   background: var(--color-action);
-  transform: rotate(-2.4deg);
 }
 
 .problems__list {

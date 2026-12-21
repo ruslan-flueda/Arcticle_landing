@@ -41,10 +41,14 @@ def test_pages(page):
                 if width > 700:
                     logo = page.locator(".about__logo")
                     expect(logo).to_have_css("position", "sticky")
+                    expect(logo).to_have_css("filter", "brightness(0)")
                     assert float(logo.evaluate("el => parseFloat(getComputedStyle(el).top)")) >= header.bounding_box()["height"]
                 expect(page.locator(".brand")).to_have_css("width", "24px" if width <= 700 else "22px")
             else:
                 expect(page.locator(".hero__last")).to_have_css("font-weight", "600")
+                assert page.locator(".problems h2 span").evaluate(
+                    "el => getComputedStyle(el, '::before').transform === 'none'"
+                )
                 if width <= 700:
                     expect(page.locator(".hero")).to_have_css("background-color", "rgba(0, 0, 0, 0)")
                     expect(page.locator(".player__play")).to_be_hidden()
